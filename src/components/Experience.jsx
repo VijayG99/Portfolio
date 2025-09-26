@@ -60,9 +60,6 @@ const Experience = () => {
           <Typography variant="h2" className="gradient-text font-bold mb-4">
             Work Experience
           </Typography>
-          <Typography variant="h6" className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Professional journey and hands-on experience in software development
-          </Typography>
         </motion.div>
 
         <motion.div
@@ -93,7 +90,7 @@ const Experience = () => {
                     <div className="flex items-center space-x-1">
                       <CalendarToday fontSize="small" className="text-gray-500" />
                       <Typography variant="body2" className="text-gray-500">
-                        {experience.duration}[1]
+                        {experience.duration}
                       </Typography>
                     </div>
                     <div className="flex items-center space-x-1">
@@ -171,26 +168,6 @@ const Experience = () => {
               </div>
             </AccordionDetails>
           </Accordion>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mt-12"
-        >
-          <Card className="shadow-xl bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-primary-900 dark:to-secondary-900">
-            <CardContent className="p-8 text-center">
-              <Typography variant="h5" className="mb-4 font-bold">
-                Looking for Opportunities
-              </Typography>
-              <Typography variant="body1" className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                Currently seeking challenging positions in software development where I can contribute to 
-                innovative projects and continue growing my technical expertise in modern web technologies.
-              </Typography>
-            </CardContent>
-          </Card>
         </motion.div>
       </div>
     </section>

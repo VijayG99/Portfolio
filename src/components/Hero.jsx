@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Typography, Button, Avatar, Box } from '@mui/material';
-import { Download, Email } from '@mui/icons-material';
+import { Typography, Button, Avatar, Box,IconButton } from '@mui/material';
+import { Download, Email,LinkedIn, GitHub  } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import Typed from 'typed.js'; // Changed to typed.js
 import { Link } from 'react-scroll';
 import { personalInfo } from '../utils/constants';
+
 
 const Hero = () => {
   const canvasRef = useRef(null);
@@ -147,36 +148,65 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="flex flex-col items-center gap-4 justify-center"
         >
-          <Button
-            component={Link}
-            to="projects"
-            spy={true}
-            smooth={true}
-            offset={-70}
-            variant="contained"
-            size="large"
-            className="bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 transform hover:scale-105 transition-all duration-300 shadow-lg"
-          >
-            View Projects
-          </Button>
-          
-          <Button
-            component={Link}
-            to="contact"
-            spy={true}
-            smooth={true}
-            offset={-70}
-            variant="outlined"
-            size="large"
-            startIcon={<Email />}
-            className="border-2 hover:bg-primary-50 dark:hover:bg-primary-900 transform hover:scale-105 transition-all duration-300"
-          >
-            Contact Me
-          </Button>
+          {/* Buttons Row */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              component={Link}
+              to="projects"
+              spy={true}
+              smooth={true}
+              offset={-70}
+              variant="contained"
+              size="large"
+              className="bg-gradient-to-r from-primary-500 to-secondary-500 hover:from-primary-600 hover:to-secondary-600 transform hover:scale-105 transition-all duration-300 shadow-lg"
+            >
+              View Projects
+            </Button>
+
+            <Button
+              component={Link}
+              to="contact"
+              spy={true}
+              smooth={true}
+              offset={-70}
+              variant="outlined"
+              size="large"
+              startIcon={<Email />}
+              className="border-2 hover:bg-primary-50 dark:hover:bg-primary-900 transform hover:scale-105 transition-all duration-300"
+            >
+              Contact Me
+            </Button>
+          </div>
+          {/* Social Icons Row */}
+          <div className="flex flex-row gap-2 justify-center mt-4">
+            <IconButton
+              component="a"
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gray-800 text-white hover:bg-gray-900"
+              aria-label="GitHub"
+              size="large"
+            >
+              <GitHub fontSize="inherit" />
+            </IconButton>
+            <IconButton
+              component="a"
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary-500 text-white hover:bg-primary-600"
+              aria-label="LinkedIn"
+              size="large"
+            >
+              <LinkedIn style={{fontSize:'2.5rem'}} />
+            </IconButton>
+          </div>
         </motion.div>
-      </div>
+
+      </div>                             
     </section>
   );
 };

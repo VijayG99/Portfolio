@@ -49,12 +49,9 @@ const Hobbies = () => {
           <Typography variant="h2" className="gradient-text font-bold mb-4">
             Hobbies & Interests
           </Typography>
-          <Typography variant="h6" className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Personal interests that inspire creativity and maintain work-life balance
-          </Typography>
         </motion.div>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={4} className="justify-center">
           {hobbies.map((hobby, index) => (
             <Grid item xs={12} sm={6} md={4} key={index}>
               <motion.div
@@ -88,47 +85,6 @@ const Hobbies = () => {
             </Grid>
           ))}
         </Grid>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-          className="mt-16"
-        >
-          <Card className="shadow-xl bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-primary-900 dark:to-secondary-900">
-            <CardContent className="p-8">
-              <div className="text-center mb-8">
-                <Palette className="text-6xl text-primary-500 mb-4" />
-                <Typography variant="h4" className="font-bold mb-4">
-                  Creative Balance
-                </Typography>
-              </div>
-              
-              <Grid container spacing={6}>
-                <Grid item xs={12} md={6}>
-                  <Typography variant="h6" className="font-semibold mb-3 text-primary-600">
-                    Why These Hobbies Matter
-                  </Typography>
-                  <Typography variant="body1" className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                    These diverse interests contribute to my personal and professional growth by enhancing creativity, 
-                    cultural awareness, and providing fresh perspectives that I bring to my work in technology[1].
-                  </Typography>
-                </Grid>
-                
-                <Grid item xs={12} md={6}>
-                  <Typography variant="h6" className="font-semibold mb-3 text-primary-600">
-                    Skills Transfer
-                  </Typography>
-                  <Typography variant="body1" className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                    Photography enhances attention to detail, reading improves analytical thinking, 
-                    and traveling broadens problem-solving approaches - all valuable in software development.
-                  </Typography>
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
-        </motion.div>
       </div>
     </section>
   );

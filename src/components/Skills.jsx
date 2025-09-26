@@ -46,9 +46,6 @@ const Skills = () => {
           <Typography variant="h2" className="gradient-text font-bold mb-4">
             Skills & Expertise
           </Typography>
-          <Typography variant="h6" className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Technical proficiencies and soft skills developed through education and experience
-          </Typography>
         </motion.div>
 
         <motion.div
@@ -86,7 +83,7 @@ const Skills = () => {
 
               {/* Technical Skills Tab */}
               <TabPanel value={tabValue} index={0}>
-                <Grid container spacing={4}>
+                <Grid container spacing={4} className="justify-center">
                   {skills.technical.map((skill, index) => (
                     <Grid item xs={12} md={6} key={index}>
                       <motion.div
@@ -101,8 +98,8 @@ const Skills = () => {
                           placement="top"
                         >
                           <Box className="mb-6 p-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
-                            <div className="flex justify-between items-center mb-3">
-                              <Typography variant="h6" className="font-semibold">
+                            <div className="flex justify-between gap-x-2 mb-3">
+                              <Typography variant="h6" className="font-semibold ">
                                 {skill.name}
                               </Typography>
                               <Typography variant="body2" className="text-primary-600 font-bold">
@@ -134,14 +131,14 @@ const Skills = () => {
                   </Typography>
                   <Typography variant="body2" className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     System and Network Administration, Web Development, Cloud Computing, Cybersecurity, 
-                    Data Structures and Algorithms, Database Management, RESTful APIs, Redux State Management[1]
+                    Data Structures and Algorithms, Database Management, RESTful APIs, Redux State Management
                   </Typography>
                 </Box>
               </TabPanel>
 
               {/* Soft Skills Tab */}
               <TabPanel value={tabValue} index={1}>
-                <Grid container spacing={3}>
+                <Grid container spacing={3} className="justify-center">
                   {skills.soft.map((skill, index) => (
                     <Grid item xs={12} sm={6} md={4} key={index}>
                       <motion.div
@@ -155,9 +152,6 @@ const Skills = () => {
                           <Typography variant="h6" className="font-semibold text-primary-600 mb-2">
                             {skill}
                           </Typography>
-                          <Typography variant="body2" className="text-gray-600 dark:text-gray-300">
-                            Essential for collaborative development and problem-solving
-                          </Typography>
                         </Card>
                       </motion.div>
                     </Grid>
@@ -170,7 +164,7 @@ const Skills = () => {
                   </Typography>
                   <Typography variant="body2" className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     These soft skills enable effective collaboration with cross-functional teams, 
-                    adaptability to changing project requirements, and efficient problem-solving in dynamic environments[1].
+                    adaptability to changing project requirements, and efficient problem-solving in dynamic environments.
                   </Typography>
                 </Box>
               </TabPanel>
@@ -205,13 +199,13 @@ const Skills = () => {
                   ))}
                 </Grid>
 
-                <Box className="mt-8 p-6 bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-primary-900 dark:to-secondary-900 rounded-lg text-center">
+                <Box className="mt-8 p-6 bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-primary-900 dark:to-secondary-900 rounded-lg">
                   <Typography variant="h6" className="mb-4 font-semibold">
                     Communication Skills
                   </Typography>
                   <Typography variant="body2" className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Proficient in English for technical communication and documentation, 
-                    with native fluency in Kannada for local collaboration and cultural understanding[1].
+                    with native fluency in Kannada for local collaboration and cultural understanding.
                   </Typography>
                 </Box>
               </TabPanel>

@@ -4,6 +4,7 @@ import {
   Card,
   CardContent,
   CardActions,
+  CardMedia,
   Button,
   Chip,
   Grid,
@@ -47,13 +48,6 @@ const Projects = () => {
     setSelectedProject(null);
   };
 
-  const getProjectIcon = (title) => {
-    if (title.includes('Chess')) return '♛';
-    if (title.includes('Newspaper')) return '📰';
-    if (title.includes('Mural')) return '🎨';
-    return '💻';
-  };
-
   return (
     <section id="projects" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,9 +60,6 @@ const Projects = () => {
         >
           <Typography variant="h2" className="gradient-text font-bold mb-4">
             Projects
-          </Typography>
-          <Typography variant="h6" className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Innovative solutions and applications built with modern technologies
           </Typography>
         </motion.div>
 
@@ -96,77 +87,96 @@ const Projects = () => {
           </FormControl>
         </motion.div>
 
-        <Grid container spacing={4}>
+       <Box className="flex flex-wrap gap-6">
           {filteredProjects.map((project, index) => (
-            <Grid item xs={12} md={6} lg={4} key={index}>
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="h-full"
-              >
-                <Card className="h-full shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <Typography variant="h3" className="text-4xl">
-                        {getProjectIcon(project.title)}
-                      </Typography>
-                      <Chip 
-                        label={project.year} 
-                        variant="outlined" 
-                        className="text-primary-600 border-primary-600"
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10 }}
+              className="flex-grow basis-[30%] min-w-[300px] max-w-[400px]"
+            >
+              <Card className="flex flex-col h-full w-full shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden">
+              {project.imageUrl && (
+                <CardMedia
+                  component="img"
+                  image={project.imageUrl}
+                  alt={project.imageAlt || project.title}
+                  sx={{
+                    height: 180,// adjust as needed
+                    objectFit: 'cover',
+                  }}
+                />
+              )}
+
+              <CardContent className="p-6 flex-grow flex flex-col">
+                {/* Header */}
+                <div className="flex items-center justify-between mb-4">
+                  <Typography variant="h3" className="text-4xl">
+                    
+                  </Typography>
+                  <Chip
+                    label={project.year}
+                    variant="outlined"
+                    className="text-primary-600 border-primary-600"
+                  />
+                </div>
+
+                {/* Title */}
+                <Typography variant="h5" className="mb-3 font-bold text-primary-600">
+                  {project.title}
+                </Typography>
+
+                {/* Description */}
+                <Typography variant="body2" className="mb-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                  {project.description}
+                </Typography>
+
+                {/* Technologies */}
+                <Box className="mb-4">
+                  <Typography variant="subtitle2" className="mb-2 font-semibold">
+                    Technologies:
+                  </Typography>
+                  <div className="flex flex-wrap gap-1">
+                    {project.technologies.map((tech, techIndex) => (
+                      <Chip
+                        key={techIndex}
+                        label={tech}
+                        size="small"
+                        variant="filled"
+                        className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
                       />
-                    </div>
-                    
-                    <Typography variant="h5" className="mb-3 font-bold text-primary-600">
-                      {project.title}
-                    </Typography>
-                    
-                    <Typography variant="body2" className="mb-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                      {project.description}[1]
-                    </Typography>
+                    ))}
+                  </div>
+                </Box>
+              </CardContent>
 
-                    <Box className="mb-4">
-                      <Typography variant="subtitle2" className="mb-2 font-semibold">
-                        Technologies:
-                      </Typography>
-                      <div className="flex flex-wrap gap-1">
-                        {project.technologies.map((tech, techIndex) => (
-                          <Chip
-                            key={techIndex}
-                            label={tech}
-                            size="small"
-                            variant="filled"
-                            className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
-                          />
-                        ))}
-                      </div>
-                    </Box>
-                  </CardContent>
+              {/* Actions */}
+              <CardActions className="p-6 pt-0 mt-auto">
+                <Button
+                  onClick={() => handleProjectClick(project)}
+                  variant="contained"
+                  className="bg-primary-500 hover:bg-primary-600 text-white flex-grow"
+                >
+                  View Details
+                </Button>
+                <Button
+                  startIcon={<GitHub />}
+                  variant="outlined"
+                  className="border-gray-300 text-gray-600 hover:bg-gray-50"
+                  onClick={() => project.codeUrl && window.open(project.codeUrl, '_blank')}
+                >
+                  Code
+                </Button>
+              </CardActions>
+            </Card>
 
-                  <CardActions className="p-6 pt-0">
-                    <Button
-                      onClick={() => handleProjectClick(project)}
-                      variant="contained"
-                      className="bg-primary-500 hover:bg-primary-600 text-white flex-grow"
-                    >
-                      View Details
-                    </Button>
-                    <Button
-                      startIcon={<GitHub />}
-                      variant="outlined"
-                      className="border-gray-300 text-gray-600 hover:bg-gray-50"
-                    >
-                      Code
-                    </Button>
-                  </CardActions>
-                </Card>
-              </motion.div>
-            </Grid>
+            </motion.div>
           ))}
-        </Grid>
+        </Box>
+
 
         {/* Project Detail Modal */}
         <Dialog
@@ -180,9 +190,6 @@ const Projects = () => {
             <>
               <DialogTitle className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <Typography variant="h3" className="text-2xl">
-                    {getProjectIcon(selectedProject.title)}
-                  </Typography>
                   <div>
                     <Typography variant="h5" className="font-bold">
                       {selectedProject.title}

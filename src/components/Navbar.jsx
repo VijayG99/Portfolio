@@ -56,8 +56,13 @@ const Navbar = () => {
           scrolled ? 'backdrop-blur-md bg-opacity-90' : 'bg-opacity-95'
         }`}
         elevation={scrolled ? 4 : 0}
+        sx={{
+        bgcolor: 'background.paper',
+        borderBottom: (t) => `1px solid ${t.palette.divider}`,
+        color: 'text.primary', // key: define text color explicitly on the bar
+      }}
       >
-        <Toolbar className="max-w-7xl mx-auto w-full">
+        <Toolbar className="w-full mx-auto justify-between px-2">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -71,14 +76,14 @@ const Navbar = () => {
               smooth={true}
               className="gradient-text font-bold cursor-pointer text-2xl"
             >
-              VG
+              VIJAY G
             </Typography>
           </motion.div>
 
-          <Box sx={{ flexGrow: 1 }} />
-
+          <Box sx={{ flexGrow:1 }} />
+        
           {!isMobile && (
-            <Box className="flex items-center space-x-1">
+            <Box className="flex items-center space-x-2">
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.name}

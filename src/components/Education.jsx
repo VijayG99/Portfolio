@@ -63,9 +63,6 @@ const Education = () => {
           <Typography variant="h2" className="gradient-text font-bold mb-4">
             Education
           </Typography>
-          <Typography variant="h6" className="text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Academic journey and continuous learning in computer science and technology
-          </Typography>
         </motion.div>
 
         <div className="max-w-4xl mx-auto">
@@ -92,7 +89,7 @@ const Education = () => {
                       <div className="flex items-center space-x-1">
                         <CalendarToday fontSize="small" className="text-gray-500" />
                         <Typography variant="body2" className="text-gray-500">
-                          {edu.duration}[1]
+                          {edu.duration}
                         </Typography>
                       </div>
                       <div className="flex items-center space-x-1">
@@ -164,7 +161,7 @@ const Education = () => {
           className="mt-12"
         >
           <Card className="shadow-xl bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-primary-900 dark:to-secondary-900">
-            <CardContent className="p-8 text-center">
+            <CardContent className="p-8 ">
               <Typography variant="h5" className="mb-4 font-bold">
                 Continuous Learning
               </Typography>
